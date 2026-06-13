@@ -1,0 +1,8 @@
+// VRYENGINE Unified Shader Language Specification
+vertex_shader_main {
+    input: position(vec3), color(vec4);
+    output: clip_space_position;
+}
+fragment_shader_main {
+    output: final_pixel_color;
+}
