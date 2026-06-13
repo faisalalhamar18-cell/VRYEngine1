@@ -1,20 +1,22 @@
 cmake_minimum_required(VERSION 3.20)
-project(VRY_AAA_System LANGUAGES CXX)
+project(VryEngineExecutable LANGUAGES CXX)
 
-add_library(VRY_AAA_System STATIC
-    VRY_AAA_System.hpp
-    VRY_Camera/camera.hpp
-    VRY_Camera/camera.cpp
-    VRY_Hardware/Keyboard.hpp
-    VRY_Hardware/Keyboard.cpp
-    VRY_Hardware/Mouse.hpp
-    VRY_Hardware/Mouse.cpp
+add_executable(VryEngine Vryengine.mm) # تغيير الامتداد هنا إلى .mm
+
+# ربط كل المجلدات الفرعية للمحرك
+target_link_libraries(VryEngine PRIVATE 
+    VRY_Kernel 
+    VRY_Windowing 
+    VRY_Graphics3d 
+    VRY_AAA_System
 )
 
-# ربط النواة والجرافيكس لأن الكاميرا تحتاج مصفوفات الـ Math
-target_link_libraries(VRY_AAA_System PUBLIC VRY_Kernel VRY_Graphics3d)
-target_include_directories(VRY_AAA_System PUBLIC 
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/VRY_Camera
-    ${CMAKE_CURRENT_SOURCE_DIR}/VRY_Hardware
-)
+# حل مشكلة العتاد: حقن الـ Frameworks الخاصة بأبل للـ Linker في نظام الماك
+if(APPLE)
+    target_link_libraries(VryEngine PRIVATE 
+        "-framework Cocoa"
+        "-framework Metal"
+        "-framework QuartzCore"
+        "-framework AppKit"
+    )
+endif()
